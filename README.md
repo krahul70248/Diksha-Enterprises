@@ -57,3 +57,6 @@ Version 11: original owner photos, historical assortment gallery and Google Sear
 
 ## Version 12 fulfillment
 Protected manual fulfillment records allow store staff to confirm a total, record externally verified receipt or COD agreement, and record courier/AWB. Apply the 0003 migration. BharatPe Business and Shiprocket are preferred providers; account activation and integration are not yet complete. No online payment or automatic booking is represented as active.
+
+## Version 13 BharatPe
+The owner-supplied QR is displayed only for an owner-confirmed payable order after reference + phone verification. Manual reconciliation only. The merchant image is intentionally excluded from this public source export; owners can install a verified QR at web/payment/merchant.webp before building. No QR is shown if the file is absent.
