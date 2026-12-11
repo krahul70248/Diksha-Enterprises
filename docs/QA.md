@@ -38,3 +38,5 @@ V15: Four shipping-rate checks added: owner authorization, PIN validation, missi
 V16: alert journal, owner-only poll, duplicate provider-send protection, missing credentials, failure isolation and privacy checked with mocked provider responses. Real delivery not tested.
 
 V17: signed Gmail Apps Script adapter verified with a mocked endpoint; Google account deployment remains blocked by browser runtime.
+
+V18: responsive owner-only Seller Studio with tabs, real order metrics, compact expandable order cards, test-order labeling, inventory and notification panels. DOM-logic test passed; live browser visual QA unavailable.
