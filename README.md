@@ -1,0 +1,38 @@
+# Diksha Enterprises — The Finishing Market
+
+A public, mobile-responsive single-store e-commerce catalog and order-request platform for Diksha Enterprises, Kunauli, Bihar.
+
+## Live site
+https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/
+
+## Features
+- Search suggestions, department and price filters, sorting, wishlist, recently viewed products and comparison.
+- Product details, quantity, cart, direct Buy Now, order-request checkout and reference-based tracking.
+- Owner-only inventory dashboard: actual photo upload, stock, pricing and order status updates.
+- Cloudflare Worker API with D1 persistence. Public pages don't require sign-in; admin access requires the configured owner identity.
+- Responsive UI, generated WebP reference photos and clear illustrative price labels.
+
+## Run / build
+Requires Node.js 20+. No npm dependencies.
+```sh
+node scripts/build.mjs
+node scripts/test.mjs
+```
+The build embeds the frontend and compressed image assets into `dist/server/index.js`. The Worker expects a D1 database binding named `DB`; apply `drizzle/0000_store.sql` before use. The hosted Sites environment provisions the database. Configure `OWNER_EMAIL` as a server-only runtime secret using the owner account. The included admin authentication relies on trusted hosting-provided identity headers; do not deploy the admin API on another host without implementing equivalent verified authentication.
+
+## Catalog and commerce limitations
+There are 28 reference designs with synthetic product photography and illustrative per-unit prices, not verified store offerings. The owner must enter actual inventory and verify prices before fulfilling orders. A submitted order is a request pending acceptance, not a paid invoice. The store confirms shipping, payment and return conditions. Payment processing and courier integration are not enabled. No credentials, customer records, or database exports are included in this repository.
+
+## Source
+- `web/index.html`: storefront UI
+- `web/admin.html`: owner dashboard
+- `web/catalog.json`: illustrative catalog
+- `web/reference/`: generated reference images
+- `worker/index.js`: APIs and server-side authorization
+- `drizzle/`: schema migrations
+- `scripts/`: dependency-free build and tests
+
+Business owner: Rahul Kumar.
+
+## Repository setup
+This repository contains the portable source for the live Version 6 release. The hosting manifest contains a placeholder Site project ID; replace it only with your own project ID when deploying through Sites. The production runtime secret and live D1 records are deliberately not exported. Run `npm test` to build and execute the included checks.
