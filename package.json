@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/dashboard-test.mjs && node scripts/alerts-test.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/dashboard-test.mjs && node scripts/alerts-test.mjs && node --test scripts/regression-checkout.mjs",
     "test:load": "node scripts/build.mjs && node scripts/load-test.mjs"
   },
   "engines": {

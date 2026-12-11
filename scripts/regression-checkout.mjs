@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'node:test';
+
+const sample=fs.readFileSync(new URL('../web/catalog.json',import.meta.url),'utf8');
+const source=fs.readFileSync(new URL('../worker/index.js',import.meta.url),'utf8');
+const worker=(await import('data:text/javascript;base64,'+Buffer.from('const SAMPLE='+sample+';\n'+source).toString('base64'))).default;
+const ownerHeaders={'oai-authenticated-user-id':'owner-test','oai-authenticated-user-email':'owner@example.invalid'};
+function fixture(){
+  let writes=0;
+  const env={OWNER_EMAIL:'owner@example.invalid',DB:{prepare(){return {
+    bind(){return this},all:async()=>({results:[]}),first:async()=>null,
+    run:async()=>{writes++;return {success:true}}
+  }}}};
+  return {writes:()=>writes,request:(path,body,headers={})=>worker.fetch(new Request('https://test.example'+path,{
+    method:'POST',headers:{'content-type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)
+  }),env)};
+}
+const pickup={name:'Synthetic QA',phone:'0000000000',preference:'Store pickup',items:[{id:1,qty:1}]};
+test('keyless delivery requests still require delivery details',async()=>{
+  const f=fixture(); const r=await f.request('/api/orders',{...pickup,preference:'Ask about delivery'});
+  assert.equal(r.status,400);assert.equal(f.writes(),0);
+});
+test('valid keyless delivery request remains supported',async()=>{
+  const f=fixture(); const r=await f.request('/api/orders',{...pickup,preference:'Ask about delivery',city:'Patna',state:'Bihar',pin:'800001'});
+  assert.equal(r.status,201);assert.equal(f.writes(),1);
+});
+test('rejects non-numeric order item types without database writes',async()=>{
+  for(const item of [{id:true,qty:1},{id:1,qty:true},{id:[1],qty:1},{id:1,qty:[1]},{id:1,qty:'1'},[1,1]]){
+    const f=fixture();const r=await f.request('/api/orders',{...pickup,items:[item]});
+    assert.equal(r.status,400,JSON.stringify(item));assert.equal(f.writes(),0);
+  }
+});
+test('accepts numeric order items',async()=>{
+  const f=fixture();const r=await f.request('/api/orders',pickup);assert.equal(r.status,201);assert.equal(f.writes(),1);
+});
+test('malformed admin JSON and non-object bodies return 400 not 503',async()=>{
+  for(const path of ['/api/admin/status','/api/admin/product']){
+    for(const raw of ['{','null','[]','true']){
+      const f=fixture();const r=await f.request(path,raw,ownerHeaders);assert.equal(r.status,400,path+' '+raw);assert.equal(f.writes(),0);
+    }
+  }
+});
+test('admin inventory rejects coercible non-number fields and non-boolean active',async()=>{
+  const product={id:1,name:'QA',category:'Buttons',unit:'piece',price:123,stock:5,active:true};
+  for(const change of [{id:true},{price:null},{stock:[]},{active:'false'}]){
+    const f=fixture();const r=await f.request('/api/admin/product',{...product,...change},ownerHeaders);
+    assert.equal(r.status,400,JSON.stringify(change));assert.equal(f.writes(),0);
+  }
+  const f=fixture();assert.equal((await f.request('/api/admin/product',product,ownerHeaders)).status,200);assert.equal(f.writes(),1);
+});
+
