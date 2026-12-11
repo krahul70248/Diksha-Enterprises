@@ -51,3 +51,5 @@ Delivery inquiries capture city, state, PIN and optional address; owner dashboar
 
 ### Owner order center and discoverability
 Search by name, phone, reference or city, filter status, view counts and paginate through all order requests. Product links have share metadata; sample details are noindex, verified inventory links appear in the sitemap. Hindi and typo-tolerant search prioritizes relevant names. Search-engine indexing itself is not guaranteed.
+
+Version 10 adds a brand icon and HEAD support, and validates malformed tracking payloads. Live payments and shipping remain disabled until verified merchant accounts and real inventory are available.

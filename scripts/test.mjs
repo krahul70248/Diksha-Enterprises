@@ -7,6 +7,10 @@ const worker=m.default;
 const env={OWNER_EMAIL:'owner@example.com',DB:{prepare(){return {bind(){return this},all:async()=>({results:[]}),first:async()=>null,run:async()=>({success:true})}}}};
 const request=(path,body)=>worker.fetch(new Request('https://test.example'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{}),env);
 assert.equal((await request('/')).status,200);
+const head=await worker.fetch(new Request('https://test.example/',{method:'HEAD'}),env);assert.equal(head.status,200);assert.equal(await head.text(),'');
+const icon=await request('/favicon.svg');assert.equal(icon.status,200);assert.match(icon.headers.get('Content-Type'),/image\/svg/);
+for(const raw of ['null','[]','{']){const x=await worker.fetch(new Request('https://test.example/api/track',{method:'POST',headers:{'content-type':'application/json'},body:raw}),env);assert.equal(x.status,400)}
+
 const shared=await request('/?product=1');assert.equal(shared.status,200);assert.match(await shared.text(),/noindex,follow/);
 assert.equal((await request('/?product=999999')).status,404);
 assert.equal((await request('/api/admin/order-page')).status,403);

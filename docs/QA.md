@@ -19,3 +19,6 @@ The local latency measurements are reported in `load-test-results.json`; they me
 
 ## Version 9
 Local 1,000-shopper simulation: 8,050 expected HTTP responses passed, 40 owner pages returned all 1,000 unique synthetic requests; search and status filters, unauthorized endpoint rejection, sitemap inclusion of actual inventory only, product share URLs, spelling tolerance and Hindi search checked. No real shoppers or live load claimed.
+
+## Version 10
+Verified browser checkout, quantity subtotal, wishlist, typo search and delivery-state selection without creating test orders in production. Added favicon, successful HEAD responses, malformed tracking request rejection and safe metadata substitution. The 1,000-shopper local simulation passed again. Actual inventory, merchant gateway, courier, Search Console and high-volume production capacity are external dependencies, not verified.
