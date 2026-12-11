@@ -12,7 +12,14 @@ const owner=(r,env)=>env.OWNER_EMAIL && r.headers.get('oai-authenticated-user-em
 const allowed=(r,u)=>r.headers.get('origin')===u.origin || !r.headers.get('origin');
 const statuses=['New','Confirmed','Preparing','Ready for pickup','Shipped','Completed','Cancelled'];
 async function catalog(env){const result=await env.DB.prepare('SELECT id,name,category,color,unit,price,stock,description,CASE WHEN image IS NULL THEN 0 ELSE 1 END AS has_image,active FROM products').all();const records=new Map(result.results.map(x=>[x.id,x]));const rows=[];for(const p of SAMPLE){const a=records.get(p.id);if(!a){rows.push({...p,sample:true,unit:p.type==='lace'||p.type==='tassel'?'metre':'piece',description:'Illustrative design; request actual stock, dimensions and price.'});continue}records.delete(p.id);if(a.active)rows.push({...p,...a,cat:a.category,sample:false,image:a.has_image?'/api/product-image?id='+a.id:null});}for(const a of records.values())if(a.active)rows.push({...a,cat:a.category,type:'thread',accent:'#b59152',bg:'#ece3d4',sample:false,image:a.has_image?'/api/product-image?id='+a.id:null});return rows}
-const alertConfig=env=>({email:!!(env.RESEND_API_KEY&&env.ALERT_EMAIL_FROM),whatsapp:!!(env.WHATSAPP_ACCESS_TOKEN&&env.WHATSAPP_PHONE_NUMBER_ID&&env.WHATSAPP_ORDER_TEMPLATE&&env.WHATSAPP_GRAPH_VERSION)});
+const alertConfig=env=>({email:!!((env.GMAIL_ALERT_URL&&env.GMAIL_ALERT_SECRET)||(env.RESEND_API_KEY&&env.ALERT_EMAIL_FROM)),whatsapp:!!(env.WHATSAPP_ACCESS_TOKEN&&env.WHATSAPP_PHONE_NUMBER_ID&&env.WHATSAPP_ORDER_TEMPLATE&&env.WHATSAPP_GRAPH_VERSION)});
+async function sendGmailAlert(env,id){
+ const endpoint=env.GMAIL_ALERT_URL,secret=env.GMAIL_ALERT_SECRET;
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)||typeof secret!=='string'||secret.length<32)return {ok:false};
+ const ts=Date.now(),enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']),sig=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,enc.encode(id+'|'+ts))),x=>x.toString(16).padStart(2,'0')).join('');
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,ts,sig}),signal:AbortSignal.timeout(15000)});
+ if(!response.ok)return {ok:false};const data=await response.json();return {ok:data.ok===true};
+}
 async function deliverOrderAlerts(env,id){
  const config=alertConfig(env);
  const send=async (channel,enabled,fn)=>{
@@ -27,7 +34,7 @@ async function deliverOrderAlerts(env,id){
  };
  const link=SITE+'/admin';
  await Promise.all([
- send('email',config.email,()=>fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'diksha-order-'+id},body:JSON.stringify({from:env.ALERT_EMAIL_FROM,to:['krahul70248@gmail.com'],subject:'Diksha Enterprises: New order request',text:'New order request '+id+'. Sign in to your owner dashboard to review it: '+link})})),
+ send('email',config.email,()=>env.GMAIL_ALERT_URL&&env.GMAIL_ALERT_SECRET?sendGmailAlert(env,id):fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'diksha-order-'+id},body:JSON.stringify({from:env.ALERT_EMAIL_FROM,to:['krahul70248@gmail.com'],subject:'Diksha Enterprises: New order request',text:'New order request '+id+'. Sign in to your owner dashboard to review it: '+link})})),
  send('whatsapp',config.whatsapp,()=>{if(!/^v[0-9]+\.[0-9]+$/.test(env.WHATSAPP_GRAPH_VERSION)||!/^\d+$/.test(env.WHATSAPP_PHONE_NUMBER_ID))throw Error('Invalid WhatsApp config');return fetch('https://graph.facebook.com/'+env.WHATSAPP_GRAPH_VERSION+'/'+env.WHATSAPP_PHONE_NUMBER_ID+'/messages',{method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+env.WHATSAPP_ACCESS_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to:'919006857980',type:'template',template:{name:env.WHATSAPP_ORDER_TEMPLATE,language:{code:'en_US'},components:[{type:'body',parameters:[{type:'text',text:id}]}]}})})})
  ]);
 }

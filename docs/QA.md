@@ -36,3 +36,5 @@ Version 14: Local simulation tests invalid references, wrong phone, submission, 
 V15: Four shipping-rate checks added: owner authorization, PIN validation, missing credentials, and mocked courier response. No real Shiprocket request was sent.
 
 V16: alert journal, owner-only poll, duplicate provider-send protection, missing credentials, failure isolation and privacy checked with mocked provider responses. Real delivery not tested.
+
+V17: signed Gmail Apps Script adapter verified with a mocked endpoint; Google account deployment remains blocked by browser runtime.
