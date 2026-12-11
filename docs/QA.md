@@ -22,3 +22,6 @@ Local 1,000-shopper simulation: 8,050 expected HTTP responses passed, 40 owner p
 
 ## Version 10
 Verified browser checkout, quantity subtotal, wishlist, typo search and delivery-state selection without creating test orders in production. Added favicon, successful HEAD responses, malformed tracking request rejection and safe metadata substitution. The 1,000-shopper local simulation passed again. Actual inventory, merchant gateway, courier, Search Console and high-volume production capacity are external dependencies, not verified.
+
+## Version 11
+Five owner-uploaded historical product collection photographs were retrieved from the exact Google Maps listing (place ChIJA_aGEAz57jkRBNtZbl6az2o). They are separate from illustrative SKU designs and explicitly not live stock. Each collection opens a specific quote inquiry. Google Search Console URL-prefix property meta tag is installed. Verification and indexing status are checked separately in Search Console.

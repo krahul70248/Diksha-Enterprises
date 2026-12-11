@@ -7,6 +7,7 @@ const worker=m.default;
 const env={OWNER_EMAIL:'owner@example.com',DB:{prepare(){return {bind(){return this},all:async()=>({results:[]}),first:async()=>null,run:async()=>({success:true})}}}};
 const request=(path,body)=>worker.fetch(new Request('https://test.example'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{}),env);
 assert.equal((await request('/')).status,200);
+const home=await (await request('/')).text();assert.match(home,/google-site-verification/);assert.match(home,/From our actual shop/);for(const id of [1,3,4,5,7]){const r=await request('/reference/owner-'+id+'.webp');assert.equal(r.status,200);assert.ok((await r.arrayBuffer()).byteLength>1000)}
 const head=await worker.fetch(new Request('https://test.example/',{method:'HEAD'}),env);assert.equal(head.status,200);assert.equal(await head.text(),'');
 const icon=await request('/favicon.svg');assert.equal(icon.status,200);assert.match(icon.headers.get('Content-Type'),/image\/svg/);
 for(const raw of ['null','[]','{']){const x=await worker.fetch(new Request('https://test.example/api/track',{method:'POST',headers:{'content-type':'application/json'},body:raw}),env);assert.equal(x.status,400)}
