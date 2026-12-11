@@ -1,0 +1,24 @@
+{
+  "requests": 805,
+  "pass": 805,
+  "fail": 0,
+  "statusCounts": {
+    "200": 401,
+    "201": 100,
+    "400": 3,
+    "403": 101,
+    "404": 100,
+    "409": 100
+  },
+  "shoppers": 100,
+  "checkoutCount": 100,
+  "retryMatches": 100,
+  "trackingMatches": 100,
+  "invalidTrackingRejected": 100,
+  "localDurationMs": 594,
+  "localP50Ms": 24.7,
+  "localP95Ms": 196.79,
+  "localP99Ms": 300.17,
+  "uniqueOrders": 100,
+  "simulatedOnly": true
+}
