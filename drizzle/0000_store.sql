@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, color TEXT NOT NULL, unit TEXT NOT NULL, price INTEGER NOT NULL CHECK(price>=0), stock INTEGER NOT NULL CHECK(stock>=0), description TEXT NOT NULL, image TEXT, active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL, preference TEXT NOT NULL, pin TEXT NOT NULL, notes TEXT NOT NULL, items TEXT NOT NULL, subtotal INTEGER, status TEXT NOT NULL DEFAULT 'New', created_at TEXT NOT NULL);

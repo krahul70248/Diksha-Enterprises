@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/sitemap.xml

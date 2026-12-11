@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "name": "Gold zari floral border",
+    "cat": "Laces & Borders",
+    "color": "Gold / ivory",
+    "type": "lace",
+    "accent": "#d4ac61",
+    "bg": "#f1e3cb"
+  },
+  {
+    "id": 2,
+    "name": "Pearl embellished buttons",
+    "cat": "Buttons",
+    "color": "Pearl / antique gold",
+    "type": "button",
+    "accent": "#f9e7bc",
+    "bg": "#cbb090"
+  },
+  {
+    "id": 3,
+    "name": "Rose floral embroidery motif",
+    "cat": "Embroidery",
+    "color": "Rose / sage",
+    "type": "flower",
+    "accent": "#b56875",
+    "bg": "#e7d8cd"
+  },
+  {
+    "id": 4,
+    "name": "Silk thread tassel trim",
+    "cat": "Trims & Tassels",
+    "color": "Deep emerald",
+    "type": "tassel",
+    "accent": "#28594a",
+    "bg": "#e2d7bf"
+  },
+  {
+    "id": 5,
+    "name": "Ivory scalloped lace",
+    "cat": "Laces & Borders",
+    "color": "Ivory / champagne",
+    "type": "lace",
+    "accent": "#f8e9ca",
+    "bg": "#ac8d70"
+  },
+  {
+    "id": 6,
+    "name": "Vintage metal shank buttons",
+    "cat": "Buttons",
+    "color": "Antique brass",
+    "type": "button",
+    "accent": "#b68a42",
+    "bg": "#e9ddcd"
+  },
+  {
+    "id": 7,
+    "name": "Sequin leaf embroidery patch",
+    "cat": "Embroidery",
+    "color": "Gold / olive",
+    "type": "flower",
+    "accent": "#9a9b65",
+    "bg": "#eadcc8"
+  },
+  {
+    "id": 8,
+    "name": "Decorative pom-pom trim",
+    "cat": "Trims & Tassels",
+    "color": "Rust / coral",
+    "type": "tassel",
+    "accent": "#bd624a",
+    "bg": "#eed8c2"
+  },
+  {
+    "id": 9,
+    "name": "Thread & sewing essentials",
+    "cat": "Tailoring Essentials",
+    "color": "Assorted colours",
+    "type": "thread",
+    "accent": "#a86654",
+    "bg": "#e3d5c0"
+  },
+  {
+    "id": 10,
+    "name": "Embroidered paisley border",
+    "cat": "Laces & Borders",
+    "color": "Maroon / gold",
+    "type": "lace",
+    "accent": "#873948",
+    "bg": "#e7ceb5"
+  },
+  {
+    "id": 11,
+    "name": "Classic wooden buttons",
+    "cat": "Buttons",
+    "color": "Natural wood",
+    "type": "button",
+    "accent": "#ad7448",
+    "bg": "#eddfc9"
+  },
+  {
+    "id": 12,
+    "name": "Boutique finishing ribbon",
+    "cat": "Tailoring Essentials",
+    "color": "Champagne / gold",
+    "type": "thread",
+    "accent": "#b69863",
+    "bg": "#efdfc6"
+  },
+  {
+    "id": 13,
+    "name": "Mirror work decorative lace",
+    "cat": "Laces & Borders",
+    "color": "Silver / navy",
+    "type": "lace",
+    "accent": "#355e73",
+    "bg": "#d1dae0"
+  },
+  {
+    "id": 14,
+    "name": "Scalloped crochet border",
+    "cat": "Laces & Borders",
+    "color": "Cream",
+    "type": "lace",
+    "accent": "#eee0ba",
+    "bg": "#bcac90"
+  },
+  {
+    "id": 15,
+    "name": "Kundan-style decorative buttons",
+    "cat": "Buttons",
+    "color": "Gold / ruby",
+    "type": "button",
+    "accent": "#ad6655",
+    "bg": "#e9d1b2"
+  },
+  {
+    "id": 16,
+    "name": "Matte shirt buttons",
+    "cat": "Buttons",
+    "color": "Soft ivory",
+    "type": "button",
+    "accent": "#acb4a0",
+    "bg": "#dbe4dc"
+  },
+  {
+    "id": 17,
+    "name": "Floral appliqué patch",
+    "cat": "Embroidery",
+    "color": "Pastel pink",
+    "type": "flower",
+    "accent": "#c18891",
+    "bg": "#f2dcd5"
+  },
+  {
+    "id": 18,
+    "name": "Leaf beaded motif",
+    "cat": "Embroidery",
+    "color": "Emerald / gold",
+    "type": "flower",
+    "accent": "#4f8264",
+    "bg": "#d7e2d0"
+  },
+  {
+    "id": 19,
+    "name": "Pearl drop tassels",
+    "cat": "Trims & Tassels",
+    "color": "Ivory / gold",
+    "type": "tassel",
+    "accent": "#e5d4ac",
+    "bg": "#baa38b"
+  },
+  {
+    "id": 20,
+    "name": "Fancy latkan trim",
+    "cat": "Trims & Tassels",
+    "color": "Royal blue",
+    "type": "tassel",
+    "accent": "#46608d",
+    "bg": "#d8dfec"
+  },
+  {
+    "id": 21,
+    "name": "Satin ribbon assortment",
+    "cat": "Tailoring Essentials",
+    "color": "Multicolour",
+    "type": "thread",
+    "accent": "#c794aa",
+    "bg": "#e6d6e0"
+  },
+  {
+    "id": 22,
+    "name": "Embroidery thread bundle",
+    "cat": "Tailoring Essentials",
+    "color": "Assorted shades",
+    "type": "thread",
+    "accent": "#d5b4a4",
+    "bg": "#e4dacf"
+  },
+  {
+    "id": 23,
+    "name": "Metallic gold piping",
+    "cat": "Laces & Borders",
+    "color": "Gold",
+    "type": "lace",
+    "accent": "#b7913e",
+    "bg": "#e0cfac"
+  },
+  {
+    "id": 24,
+    "name": "Decorative bead buttons",
+    "cat": "Buttons",
+    "color": "Rose gold",
+    "type": "button",
+    "accent": "#b47c71",
+    "bg": "#ead5c6"
+  },
+  {
+    "id": 25,
+    "name": "Petal sequin applique",
+    "cat": "Embroidery",
+    "color": "Champagne",
+    "type": "flower",
+    "accent": "#c7aa73",
+    "bg": "#e9e2cf"
+  },
+  {
+    "id": 26,
+    "name": "Mini tassel border",
+    "cat": "Trims & Tassels",
+    "color": "Berry",
+    "type": "tassel",
+    "accent": "#834f68",
+    "bg": "#e3d0dd"
+  },
+  {
+    "id": 27,
+    "name": "Sewing thread spools",
+    "cat": "Tailoring Essentials",
+    "color": "Everyday colours",
+    "type": "thread",
+    "accent": "#a2a06e",
+    "bg": "#dce0c7"
+  },
+  {
+    "id": 28,
+    "name": "Contrast woven lace",
+    "cat": "Laces & Borders",
+    "color": "Black / gold",
+    "type": "lace",
+    "accent": "#3b4842",
+    "bg": "#d5c3a0"
+  }
+]
