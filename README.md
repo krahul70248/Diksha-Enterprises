@@ -3,7 +3,9 @@
 A public, mobile-responsive single-store e-commerce catalog and order-request platform for Diksha Enterprises, Kunauli, Bihar.
 
 ## Live site
-https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/
+https://diksha-enterprises.krahul70248.workers.dev/
+
+[Original store and owner dashboard](https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/)
 
 ## Features
 - Search suggestions, department and price filters, sorting, wishlist, recently viewed products and comparison.
@@ -62,3 +64,7 @@ The owner-supplied QR is displayed only for an owner-confirmed payable order aft
 
 ## Version 14 payment reconciliation
 Apply migration 0004. Customer UPI reference submission is a claim only; verify actual receipt, amount and reference in the merchant account. A verified reference may not be reused for another order. No automatic gateway verification.
+
+## Independent public HTTPS gateway
+
+The GitHub-linked Cloudflare Worker at `diksha-enterprises.krahul70248.workers.dev` serves the existing storefront through `deploy/cloudflare-public.mjs`. It forwards only a strict allowlist of public catalog, image, order-request, tracking and payment-reference routes to the existing data store. Owner sign-in stays on the original host; private admin APIs, identity headers, cookies and authorization headers are not forwarded. This is a public access gateway, not an independent database or owner-auth migration. Browser-local carts and recent references are origin-specific. `node deploy/cloudflare-public.test.mjs` is the pre-deploy regression command. Homepage, 28-design catalog API, lace search, cart and checkout screen were verified on the new HTTPS origin; no live order or payment was submitted. Live merchant/courier and notification readiness is unchanged.
