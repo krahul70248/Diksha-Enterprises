@@ -32,3 +32,5 @@ Manual fulfillment: owner-only final confirmed order total, payment state and pa
 Version 13: scanned the original QR locally, matched recipient and printed VPA; tested conditional payable QR response and absence after verified receipt. No payment transaction performed.
 
 Version 14: Local simulation tests invalid references, wrong phone, submission, locked verified reference and duplicate verified UPI reference across two orders. No funds received or sent.
+
+V15: Four shipping-rate checks added: owner authorization, PIN validation, missing credentials, and mocked courier response. No real Shiprocket request was sent.

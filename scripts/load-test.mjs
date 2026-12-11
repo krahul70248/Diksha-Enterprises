@@ -30,6 +30,11 @@ await request('/api/orders',{...noStock,preference:'Ask about delivery',items:[{
 await request('/api/orders',{...noStock,preference:'Ask about delivery',city:'Test',state:'Invalid',pin:'000000',items:[{id:2,qty:1}]},400);
 assert.equal(db.prepare('SELECT count(*) AS count FROM orders WHERE delivery_city IS NOT NULL').get().count,333);
 const ownerHeaders={'oai-authenticated-user-id':'owner-qa','oai-authenticated-user-email':'qa@local.invalid'};
+await request('/api/admin/shipping-rates',{pin:'110001',weight:1,cod:false},403);
+await request('/api/admin/shipping-rates',{pin:'000000',weight:1,cod:false},400,ownerHeaders);
+await request('/api/admin/shipping-rates',{pin:'110001',weight:1,cod:false},503,ownerHeaders);
+const originalFetch=globalThis.fetch;env.SHIPROCKET_API_EMAIL='qa@local.invalid';env.SHIPROCKET_API_PASSWORD='mock-only';
+try{globalThis.fetch=async (url,opts)=>{if(url.endsWith('/auth/login'))return Response.json({token:'mock-token'});assert.ok(url.includes('pickup_postcode=847451'));assert.equal(opts.headers.Authorization,'Bearer mock-token');return Response.json({data:{available_courier_companies:[{courier_name:'Mock Courier',rate:90,estimated_delivery_days:'3'}]}})};const rates=await (await request('/api/admin/shipping-rates',{pin:'110001',weight:1,cod:false},200,ownerHeaders)).json();assert.deepEqual(rates.rates,[{name:'Mock Courier',rate:90,estimated_days:'3'}]);}finally{globalThis.fetch=originalFetch;delete env.SHIPROCKET_API_EMAIL;delete env.SHIPROCKET_API_PASSWORD;}
 const ids=new Set();for(let page=1;page<=40;page++){const result=await (await request('/api/admin/order-page?page='+page,null,200,ownerHeaders)).json();assert.equal(result.total,1000);assert.equal(result.rows.length,25);for(const row of result.rows)ids.add(row.id)}assert.equal(ids.size,1000);
 const search=await (await request('/api/admin/order-page?status=New&q=QA%20shopper%20999',null,200,ownerHeaders)).json();assert.equal(search.total,1);assert.equal(search.rows[0].name,'QA shopper 999');
 await request('/api/admin/order-page',null,403);
