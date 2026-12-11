@@ -42,12 +42,9 @@ Business owner: Rahul Kumar.
 
 ## Repository setup
 This repository contains the portable source for the live Version 7 release. Replace the placeholder Site project ID in the hosting manifest with your own project ID when deploying through Sites. Production runtime secrets and live D1 records are deliberately not exported.
-- Apply all files in `drizzle/` in order, including the Version 7 idempotency migration. The migration preserves existing order records.
-- Run `node scripts/build.mjs && node scripts/load-test.mjs` using Node.js 24+ for the isolated 100-shopper simulation. It exercises the actual Worker against an in-memory SQLite adapter, including quote/price paths, concurrent duplicate retries, tracking, validation, and admin access protection. It does not send traffic to the live shop or create live orders. Results are saved in `docs/load-test-results.json`.
 
 ### India-wide checkout
-Delivery inquiries capture city, state, PIN and optional address; owner dashboard displays these details privately. Device-local recent references do not store phone numbers. The 1,000-shopper local test spans 17 city/state scenarios; see `docs/load-test-results.json`. No live shipping or payment is implied.
-Delivery inquiries capture city, state, PIN and optional address; owner dashboard displays these details privately. Device-local recent references do not store phone numbers. The 1,000-shopper local test spans 17 city/state scenarios; see `docs/load-test-results.json`. No live shipping or payment is implied.
+Delivery inquiries capture city, state, PIN and optional address; owner dashboard displays these details privately. Device-local recent references do not store phone numbers. The 1,000-shopper local test spans 17 city/state scenarios; 8,050 request assertions passed, including 1,000 matching retries and 1,000 unique orders. See [recorded results](docs/load-test-results.json). No live shipping or payment is implied.
 
 ### Owner order center and discoverability
 Search by name, phone, reference or city, filter status, view counts and paginate through all order requests. Product links have share metadata; sample details are noindex, verified inventory links appear in the sitemap. Hindi and typo-tolerant search prioritizes relevant names. Search-engine indexing itself is not guaranteed.
