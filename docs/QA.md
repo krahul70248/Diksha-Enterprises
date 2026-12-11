@@ -16,3 +16,6 @@ The local latency measurements are reported in `load-test-results.json`; they me
 
 ## Version 8 — India-wide checkout simulation
 1,000 concurrent synthetic shoppers across 17 city/state scenarios exercised catalog, photos, order creation/retry, tracking and unauthorized admin access. All 8,007 expected HTTP responses passed; 1,000 unique local order records and 333 delivery requests. No production traffic or customer records were used. These local timings are not a production capacity guarantee. Delivery city, state and PIN are validated; shipping availability and price require merchant confirmation.
+
+## Version 9
+Local 1,000-shopper simulation: 8,050 expected HTTP responses passed, 40 owner pages returned all 1,000 unique synthetic requests; search and status filters, unauthorized endpoint rejection, sitemap inclusion of actual inventory only, product share URLs, spelling tolerance and Hindi search checked. No real shoppers or live load claimed.

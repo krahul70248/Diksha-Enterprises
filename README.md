@@ -47,3 +47,7 @@ This repository contains the portable source for the live Version 7 release. Rep
 
 ### India-wide checkout
 Delivery inquiries capture city, state, PIN and optional address; owner dashboard displays these details privately. Device-local recent references do not store phone numbers. The 1,000-shopper local test spans 17 city/state scenarios; see `docs/load-test-results.json`. No live shipping or payment is implied.
+Delivery inquiries capture city, state, PIN and optional address; owner dashboard displays these details privately. Device-local recent references do not store phone numbers. The 1,000-shopper local test spans 17 city/state scenarios; see `docs/load-test-results.json`. No live shipping or payment is implied.
+
+### Owner order center and discoverability
+Search by name, phone, reference or city, filter status, view counts and paginate through all order requests. Product links have share metadata; sample details are noindex, verified inventory links appear in the sitemap. Hindi and typo-tolerant search prioritizes relevant names. Search-engine indexing itself is not guaranteed.
