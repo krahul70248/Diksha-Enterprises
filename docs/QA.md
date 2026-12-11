@@ -13,3 +13,6 @@ A controlled 100-shopper concurrent simulation of the actual Worker code and its
 - Unit tests also passed for 28 images, cart state, product comparison, recently viewed, search suggestions and Buy Now.
 
 The local latency measurements are reported in `load-test-results.json`; they measure this test adapter, not production latency. The simulation is not a browser test, distributed load test, payment test, or evidence of 100 actual users. Final purchase still requires verified store inventory, payment and shipping setup.
+
+## Version 8 — India-wide checkout simulation
+1,000 concurrent synthetic shoppers across 17 city/state scenarios exercised catalog, photos, order creation/retry, tracking and unauthorized admin access. All 8,007 expected HTTP responses passed; 1,000 unique local order records and 333 delivery requests. No production traffic or customer records were used. These local timings are not a production capacity guarantee. Delivery city, state and PIN are validated; shipping availability and price require merchant confirmation.
