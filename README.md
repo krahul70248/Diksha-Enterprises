@@ -60,3 +60,6 @@ Protected manual fulfillment records allow store staff to confirm a total, recor
 
 ## Version 13 BharatPe
 The owner-supplied QR is displayed only for an owner-confirmed payable order after reference + phone verification. Manual reconciliation only. The merchant image is intentionally excluded from this public source export; owners can install a verified QR at web/payment/merchant.webp before building. No QR is shown if the file is absent.
+
+## Version 14 payment reconciliation
+Apply migration 0004. Customer UPI reference submission is a claim only; verify actual receipt, amount and reference in the merchant account. A verified reference may not be reused for another order. No automatic gateway verification.

@@ -30,3 +30,5 @@ Five owner-uploaded historical product collection photographs were retrieved fro
 Manual fulfillment: owner-only final confirmed order total, payment state and paired courier/AWB fields; verified payment total is locked; customer sees records after reference+phone verification. Local 1,000-shopper simulation tested seven fulfillment flows, 8,057 checks, no actual merchant transaction or courier booking.
 
 Version 13: scanned the original QR locally, matched recipient and printed VPA; tested conditional payable QR response and absence after verified receipt. No payment transaction performed.
+
+Version 14: Local simulation tests invalid references, wrong phone, submission, locked verified reference and duplicate verified UPI reference across two orders. No funds received or sent.
