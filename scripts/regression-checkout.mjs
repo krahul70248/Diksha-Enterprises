@@ -50,3 +50,9 @@ test('admin inventory rejects coercible non-number fields and non-boolean active
   const f=fixture();assert.equal((await f.request('/api/admin/product',product,ownerHeaders)).status,200);assert.equal(f.writes(),1);
 });
 
+test('rejects malformed supplied request keys before inserting orders',async()=>{
+  for(const key of [true,42,[],{},'', 'a'.repeat(65),' '.repeat(16), 'invalid-key']){
+    const f=fixture();const r=await f.request('/api/orders',{...pickup,requestKey:key});
+    assert.equal(r.status,400,JSON.stringify(key));assert.equal(f.writes(),0);
+  }
+});
