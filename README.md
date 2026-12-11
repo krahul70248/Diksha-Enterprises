@@ -13,10 +13,9 @@ https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/
 - Responsive UI, generated WebP reference photos and clear illustrative price labels.
 
 ## Run / build
-Requires Node.js 20+. No npm dependencies.
+Requires Node.js 22.13+ (Node.js 24 recommended). No npm dependencies.
 ```sh
-node scripts/build.mjs
-node scripts/test.mjs
+npm test
 ```
 The build embeds the frontend and compressed image assets into `dist/server/index.js`. The Worker expects a D1 database binding named `DB`; apply `drizzle/0000_store.sql` before use. The hosted Sites environment provisions the database. Configure `OWNER_EMAIL` as a server-only runtime secret using the owner account. The included admin authentication relies on trusted hosting-provided identity headers; do not deploy the admin API on another host without implementing equivalent verified authentication.
 
@@ -50,3 +49,16 @@ Delivery inquiries capture city, state, PIN and optional address; owner dashboar
 Search by name, phone, reference or city, filter status, view counts and paginate through all order requests. Product links have share metadata; sample details are noindex, verified inventory links appear in the sitemap. Hindi and typo-tolerant search prioritizes relevant names. Search-engine indexing itself is not guaranteed.
 
 Version 10 adds a brand icon and HEAD support, and validates malformed tracking payloads. Live payments and shipping remain disabled until verified merchant accounts and real inventory are available.
+
+
+Version 11: original owner photos, historical assortment gallery and Google Search Console verification. Market prices are estimates, not verified shop prices.
+
+
+## Version 12 fulfillment
+Protected manual fulfillment records allow store staff to confirm a total, record externally verified receipt or COD agreement, and record courier/AWB. Apply the 0003 migration. BharatPe Business and Shiprocket are preferred providers; account activation and integration are not yet complete. No online payment or automatic booking is represented as active.
+
+## Version 13 BharatPe
+The owner-supplied QR is displayed only for an owner-confirmed payable order after reference + phone verification. Manual reconciliation only. The merchant image is intentionally excluded from this public source export; owners can install a verified QR at web/payment/merchant.webp before building. No QR is shown if the file is absent.
+
+## Version 14 payment reconciliation
+Apply migration 0004. Customer UPI reference submission is a claim only; verify actual receipt, amount and reference in the merchant account. A verified reference may not be reused for another order. No automatic gateway verification.

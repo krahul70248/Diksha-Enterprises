@@ -22,3 +22,21 @@ Local 1,000-shopper simulation: 8,050 expected HTTP responses passed, 40 owner p
 
 ## Version 10
 Verified browser checkout, quantity subtotal, wishlist, typo search and delivery-state selection without creating test orders in production. Added favicon, successful HEAD responses, malformed tracking request rejection and safe metadata substitution. The 1,000-shopper local simulation passed again. Actual inventory, merchant gateway, courier, Search Console and high-volume production capacity are external dependencies, not verified.
+
+## Version 11
+Five owner-uploaded historical product collection photographs were retrieved from the exact Google Maps listing (place ChIJA_aGEAz57jkRBNtZbl6az2o). They are separate from illustrative SKU designs and explicitly not live stock. Each collection opens a specific quote inquiry. Google Search Console URL-prefix property meta tag is installed. Verification and indexing status are checked separately in Search Console.
+
+## Version 12
+Manual fulfillment: owner-only final confirmed order total, payment state and paired courier/AWB fields; verified payment total is locked; customer sees records after reference+phone verification. Local 1,000-shopper simulation tested seven fulfillment flows, 8,057 checks, no actual merchant transaction or courier booking.
+
+Version 13: scanned the original QR locally, matched recipient and printed VPA; tested conditional payable QR response and absence after verified receipt. No payment transaction performed.
+
+Version 14: Local simulation tests invalid references, wrong phone, submission, locked verified reference and duplicate verified UPI reference across two orders. No funds received or sent.
+
+V15: Four shipping-rate checks added: owner authorization, PIN validation, missing credentials, and mocked courier response. No real Shiprocket request was sent.
+
+V16: alert journal, owner-only poll, duplicate provider-send protection, missing credentials, failure isolation and privacy checked with mocked provider responses. Real delivery not tested.
+
+V17: signed Gmail Apps Script adapter verified with a mocked endpoint; Google account deployment remains blocked by browser runtime.
+
+V18: responsive owner-only Seller Studio with tabs, real order metrics, compact expandable order cards, test-order labeling, inventory and notification panels. DOM-logic test passed; live browser visual QA unavailable.

@@ -49,3 +49,4 @@ test('admin inventory rejects coercible non-number fields and non-boolean active
   }
   const f=fixture();assert.equal((await f.request('/api/admin/product',product,ownerHeaders)).status,200);assert.equal(f.writes(),1);
 });
+

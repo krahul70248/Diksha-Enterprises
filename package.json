@@ -1,14 +1,14 @@
 {
   "name": "diksha-enterprises",
-  "version": "10.0.0",
+  "version": "14.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node scripts/test.mjs && node --test scripts/regression-checkout.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/dashboard-test.mjs && node scripts/alerts-test.mjs && node --test scripts/regression-checkout.mjs",
     "test:load": "node scripts/build.mjs && node scripts/load-test.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13.0"
   }
 }
