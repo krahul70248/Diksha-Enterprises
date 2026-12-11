@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const db=new DatabaseSync(':memory:');
+for(const p of fs.readdirSync('drizzle').filter(x=>x.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+p,'utf8'));
+const env={OWNER_EMAIL:'qa@local.invalid',DB:{prepare(sql){let params=[];return {bind(...p){params=p;return this},async all(){return {results:db.prepare(sql).all(...params)}},async first(){return db.prepare(sql).get(...params)||null},async run(){return db.prepare(sql).run(...params)}}}}};
+const worker=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync('dist/server/index.js','utf8')).toString('base64'))).default;
+const owner={'oai-authenticated-user-id':'qa','oai-authenticated-user-email':'qa@local.invalid'};
+const req=(path,body,headers={})=>worker.fetch(new Request('https://qa.local.invalid'+path,{method:body?'POST':'GET',headers:{...headers,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
+assert.equal((await req('/api/admin/alerts')).status,403);
+let a=await(await req('/api/admin/alerts',null,owner)).json();assert.equal(a.total,0);assert.deepEqual(a.channels,{email:false,whatsapp:false});
+const payload={name:'Synthetic QA',phone:'0000000000',preference:'Store pickup',requestKey:crypto.randomUUID(),items:[{id:1,qty:1}]};
+const originalFetch=globalThis.fetch;const calls=[];
+try{
+globalThis.fetch=async(url,options)=>{calls.push({url,options});return Response.json({id:'mock-provider-response'})};
+let r=await req('/api/orders',payload);assert.equal(r.status,201);assert.equal(calls.length,0);
+a=await(await req('/api/admin/alerts',null,owner)).json();assert.equal(a.total,1);assert.equal(a.recent[0].email_status,'not_configured');
+Object.assign(env,{RESEND_API_KEY:'mock',ALERT_EMAIL_FROM:'alerts@local.invalid',WHATSAPP_ACCESS_TOKEN:'mock',WHATSAPP_PHONE_NUMBER_ID:'123',WHATSAPP_ORDER_TEMPLATE:'mock_order',WHATSAPP_GRAPH_VERSION:'v27.0'});
+const p2={...payload,requestKey:crypto.randomUUID()};const pair=await Promise.all([req('/api/orders',p2),req('/api/orders',p2)]);assert.deepEqual(pair.map(x=>x.status).sort(),[200,201]);assert.equal(calls.length,2);
+for(const c of calls){assert.ok(!c.options.body.includes('Synthetic QA'));assert.ok(!c.options.body.includes('0000000000'))}
+a=await(await req('/api/admin/alerts',null,owner)).json();assert.equal(a.total,2);assert.equal(a.new_count,2);assert.equal(a.recent.filter(x=>x.email_status==='provider_accepted').length,1);assert.equal(a.recent.filter(x=>x.whatsapp_status==='provider_accepted').length,1);
+globalThis.fetch=async()=>new Response('mock failed',{status:503});r=await req('/api/orders',{...payload,requestKey:crypto.randomUUID()});assert.equal(r.status,201);a=await(await req('/api/admin/alerts',null,owner)).json();assert.ok(a.recent.some(x=>x.email_status==='review_required'&&x.whatsapp_status==='review_required'));assert.equal(a.total,3);
+console.log('Passed: owner-only alert feed, no credentials fallback, persistent alert journal, exactly one provider request per channel on duplicate checkout, PII minimization, and failure isolation (mock only).');
+}finally{globalThis.fetch=originalFetch;db.close()}

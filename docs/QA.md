@@ -34,3 +34,5 @@ Version 13: scanned the original QR locally, matched recipient and printed VPA; 
 Version 14: Local simulation tests invalid references, wrong phone, submission, locked verified reference and duplicate verified UPI reference across two orders. No funds received or sent.
 
 V15: Four shipping-rate checks added: owner authorization, PIN validation, missing credentials, and mocked courier response. No real Shiprocket request was sent.
+
+V16: alert journal, owner-only poll, duplicate provider-send protection, missing credentials, failure isolation and privacy checked with mocked provider responses. Real delivery not tested.
