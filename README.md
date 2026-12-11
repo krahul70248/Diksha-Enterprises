@@ -13,10 +13,9 @@ https://diksha-enterprises-kunauli.rahul-kumar-5568.chatgpt.site/
 - Responsive UI, generated WebP reference photos and clear illustrative price labels.
 
 ## Run / build
-Requires Node.js 20+. No npm dependencies.
+Requires Node.js 22.13+ (Node.js 24 recommended). No npm dependencies.
 ```sh
-node scripts/build.mjs
-node scripts/test.mjs
+npm test
 ```
 The build embeds the frontend and compressed image assets into `dist/server/index.js`. The Worker expects a D1 database binding named `DB`; apply `drizzle/0000_store.sql` before use. The hosted Sites environment provisions the database. Configure `OWNER_EMAIL` as a server-only runtime secret using the owner account. The included admin authentication relies on trusted hosting-provided identity headers; do not deploy the admin API on another host without implementing equivalent verified authentication.
 

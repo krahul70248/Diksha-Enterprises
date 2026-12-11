@@ -8,6 +8,18 @@ const worker=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFil
 const owner={'oai-authenticated-user-id':'qa','oai-authenticated-user-email':'qa@local.invalid'};
 const req=(path,body,headers={})=>worker.fetch(new Request('https://qa.local.invalid'+path,{method:body?'POST':'GET',headers:{...headers,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);
 assert.equal((await req('/api/admin/alerts')).status,403);
+// Bad client input should not become a server error or a successful update.
+for(const path of ['/api/admin/status','/api/admin/product']){
+  for(const raw of ['{','null','[]']){
+    const r=await worker.fetch(new Request('https://qa.local.invalid'+path,{method:'POST',headers:{...owner,'content-type':'application/json'},body:raw}),env);
+    assert.equal(r.status,400,path+' '+raw);
+  }
+}
+assert.equal((await req('/api/admin/status',{id:'DE-'+'A'.repeat(32),status:'Confirmed'},owner)).status,404);
+for(const name of ['constructor','toString','__proto__']){
+  assert.equal((await req('/reference/'+name)).status,404);
+}
+
 let a=await(await req('/api/admin/alerts',null,owner)).json();assert.equal(a.total,0);assert.deepEqual(a.channels,{email:false,whatsapp:false});
 const payload={name:'Synthetic QA',phone:'0000000000',preference:'Store pickup',requestKey:crypto.randomUUID(),items:[{id:1,qty:1}]};
 const originalFetch=globalThis.fetch;const calls=[];
