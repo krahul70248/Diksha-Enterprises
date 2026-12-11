@@ -25,3 +25,6 @@ Verified browser checkout, quantity subtotal, wishlist, typo search and delivery
 
 ## Version 11
 Five owner-uploaded historical product collection photographs were retrieved from the exact Google Maps listing (place ChIJA_aGEAz57jkRBNtZbl6az2o). They are separate from illustrative SKU designs and explicitly not live stock. Each collection opens a specific quote inquiry. Google Search Console URL-prefix property meta tag is installed. Verification and indexing status are checked separately in Search Console.
+
+## Version 12
+Manual fulfillment: owner-only final confirmed order total, payment state and paired courier/AWB fields; verified payment total is locked; customer sees records after reference+phone verification. Local 1,000-shopper simulation tested seven fulfillment flows, 8,057 checks, no actual merchant transaction or courier booking.

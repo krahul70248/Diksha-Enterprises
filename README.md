@@ -53,3 +53,7 @@ Version 10 adds a brand icon and HEAD support, and validates malformed tracking 
 
 
 Version 11: original owner photos, historical assortment gallery and Google Search Console verification. Market prices are estimates, not verified shop prices.
+
+
+## Version 12 fulfillment
+Protected manual fulfillment records allow store staff to confirm a total, record externally verified receipt or COD agreement, and record courier/AWB. Apply the 0003 migration. BharatPe Business and Shiprocket are preferred providers; account activation and integration are not yet complete. No online payment or automatic booking is represented as active.
