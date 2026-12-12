@@ -6,13 +6,13 @@ const sample=fs.readFileSync(new URL('../web/catalog.json',import.meta.url),'utf
 const source=fs.readFileSync(new URL('../worker/index.js',import.meta.url),'utf8');
 const worker=(await import('data:text/javascript;base64,'+Buffer.from('const SAMPLE='+sample+';\n'+source).toString('base64'))).default;
 const ownerHeaders={'oai-authenticated-user-id':'owner-test','oai-authenticated-user-email':'owner@example.invalid'};
-function fixture(){
+function fixture(storedImage=null){
   let writes=0;
   const env={OWNER_EMAIL:'owner@example.invalid',DB:{prepare(){return {
-    bind(){return this},all:async()=>({results:[]}),first:async()=>null,
+    bind(){return this},all:async()=>({results:[]}),first:async()=>storedImage?{image:storedImage}:null,
     run:async()=>{writes++;return {success:true}}
   }}}};
-  return {writes:()=>writes,request:(path,body,headers={})=>worker.fetch(new Request('https://test.example'+path,{
+  return {writes:()=>writes,getImage:()=>worker.fetch(new Request('https://test.example/api/product-image?id=1'),env),request:(path,body,headers={})=>worker.fetch(new Request('https://test.example'+path,{
     method:'POST',headers:{'content-type':'application/json',...headers},body:typeof body==='string'?body:JSON.stringify(body)
   }),env)};
 }
@@ -55,4 +55,23 @@ test('rejects malformed supplied request keys before inserting orders',async()=>
     const f=fixture();const r=await f.request('/api/orders',{...pickup,requestKey:key});
     assert.equal(r.status,400,JSON.stringify(key));assert.equal(f.writes(),0);
   }
+});
+
+test('malformed Base64 product image is rejected before writing inventory',async()=>{
+  const product={id:1,name:'QA',category:'Buttons',unit:'piece',price:123,stock:5,active:true};
+  for(const image of ['data:image/png;base64,A===','data:image/png;base64,A','data:image/webp;base64,====']){
+    const f=fixture();const r=await f.request('/api/admin/product',{...product,image},ownerHeaders);
+    assert.equal(r.status,400,image);assert.equal(f.writes(),0);
+  }
+  const f=fixture();
+  const valid='data:image/png;base64,iVBORw0KGgo=';
+  assert.equal((await f.request('/api/admin/product',{...product,image:valid},ownerHeaders)).status,200);
+  assert.equal(f.writes(),1);
+});
+test('invalid legacy stored image returns 404 instead of service failure',async()=>{
+  assert.equal((await fixture('data:image/png;base64,A===').getImage()).status,404);
+  const valid=await fixture('data:image/png;base64,iVBORw0KGgo=').getImage();
+  assert.equal(valid.status,200);
+  assert.equal(valid.headers.get('Content-Type'),'image/png');
+  assert.deepEqual([...new Uint8Array(await valid.arrayBuffer())],[137,80,78,71,13,10,26,10]);
 });
