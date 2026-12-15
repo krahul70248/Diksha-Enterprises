@@ -20,3 +20,8 @@ r=await app.fetch(new Request(base+'/'));const html=await r.text();assert.match(
 r=await app.fetch(new Request(base+'/sitemap.xml'));assert.match(await r.text(),/diksha-enterprises.krahul70248.workers.dev/);
 r=await app.fetch(new Request(base+'/robots.txt'));assert.match(await r.text(),/Disallow: \/api\//);
 console.log('SEO canonical, verification, robots and sitemap passed');
+
+assert.match(html,/<title>Diksha Enterprises Kunauli/);assert.match(html,/"@type":"WebSite"/);assert.equal((html.match(/property="og:url"/g)||[]).length,1);assert.match(html,/name="description" content="Diksha Enterprises in Kunauli/);
+const h=await app.fetch(new Request(base+'/sitemap.xml',{method:'HEAD'}));assert.equal(h.status,200);assert.match(h.headers.get('content-type'),/application\/xml/);assert.equal(await h.text(),'');
+globalThis.fetch=async()=>new Response('<html><head><title>Product</title><meta name="robots" content="noindex"><link rel="canonical" href="'+old+'/?product=1"></head></html>',{headers:{'Content-Type':'text/html','X-Robots-Tag':'noindex'}});const product=await app.fetch(new Request(base+'/?product=1'));assert.equal(product.headers.get('x-robots-tag'),'noindex');assert.match(await product.text(),/<title>Product<\/title>/);
+console.log('Stable sitemap and unique local storefront metadata; product noindex preserved.');
